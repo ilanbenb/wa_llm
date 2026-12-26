@@ -40,7 +40,7 @@ class WhatsappGroupLinkSpamHandler(BaseHandler):
             model=self.settings.model_name,
             system_prompt=prompt_manager.render("link_spam_detector.j2"),
             output_type=self.SpamCheckResult,
-            output_retries=3,
+            retries={"output": 3},
         )
 
         last_messages_text = ""

@@ -30,5 +30,17 @@
       matchUpdateTypes: ["minor", "patch"],
       groupName: "python non-major dependencies",
     },
+    {
+      description: "gowa v10 removed /app/devices and other routes that gowa-sdk 0.1.0 relies on.",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["aldinokemal2104/go-whatsapp-web-multidevice"],
+      allowedVersions: "<10",
+    },
+    {
+      description: "Stay on pydantic-ai 1.x until the code is migrated to 2.x.",
+      matchDatasources: ["pypi"],
+      matchPackageNames: ["pydantic-ai", "pydantic-ai-slim"],
+      allowedVersions: "<2",
+    },
   ],
 }
