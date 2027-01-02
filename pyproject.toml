@@ -81,6 +81,10 @@ omit = [
     "*/temporary/*"
 ]
 
+[tool.ruff.lint]
+# Ruff's default rules before 0.16, which enables about 400 rules by default.
+select = ["E4", "E7", "E9", "F"]
+
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
