@@ -194,6 +194,13 @@ uv run poe
 
 The `check` command runs formatting first, then executes linting, type checking, and testing **in parallel** for faster execution.
 
+`src/test_app_with_database.py` runs the real app against Postgres and is skipped unless `TEST_DB_URI` is set. It creates its own database on that server and removes it afterwards:
+
+```bash
+docker compose up -d postgres
+TEST_DB_URI=postgresql+asyncpg://user:password@localhost:5432/postgres uv run poe test
+```
+
 ### Key Files
 
 - Main application: `app/main.py`
