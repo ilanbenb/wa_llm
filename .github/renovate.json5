@@ -42,5 +42,11 @@
       matchPackageNames: ["pydantic-ai", "pydantic-ai-slim"],
       allowedVersions: "<2",
     },
+    {
+      description: "google-genai, required by pydantic-ai, needs tenacity below 9.2. Remove once google-genai allows 9.2.",
+      matchDatasources: ["pypi"],
+      matchPackageNames: ["tenacity"],
+      allowedVersions: "<9.2",
+    },
   ],
 }
