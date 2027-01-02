@@ -47,6 +47,9 @@ jobs:
       - name: Install the project
         run: uv sync --all-extras --dev
       - name: Test with pytest
+        env:
+          # The tests that need a database fail in CI when this is missing.
+          TEST_DB_URI: postgresql+asyncpg://user:password@localhost:5432/test_db
         run: |
           uv run coverage run --source=pytest_evals -m pytest --junitxml=junit/test-results.xml
           uv run coverage xml coverage.xml

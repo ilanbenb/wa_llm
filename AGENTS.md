@@ -25,6 +25,7 @@
 - Frameworks: `pytest`, `pytest-asyncio`, `pytest-cov`.
 - Test files: `test_*.py` next to modules (e.g., `src/handler/test_router.py`).
 - Use `AsyncMock`/fixtures (see `src/test_utils/`) and avoid real network/DB calls.
+- Exception: `src/test_app_with_database.py` runs the migrations and the real app against the Postgres server in `TEST_DB_URI`. It is skipped locally without it and fails in CI without it.
 - Coverage: `pytest --cov=src` (XML written to `coverage.xml`).
 
 ## Commit & Pull Request Guidelines
