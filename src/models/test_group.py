@@ -1,4 +1,6 @@
 import pytest
+from sqlmodel import DateTime, SQLModel
+
 from models.group import Group
 from unittest.mock import AsyncMock, MagicMock
 
@@ -44,3 +46,11 @@ async def test_get_related_community_groups_no_keys():
     related = await group.get_related_community_groups(mock_session)
     assert related == []
     mock_session.exec.assert_not_called()
+
+
+@pytest.mark.parametrize("column", ["last_ingest", "last_summary_sync"])
+def test_sync_times_are_stored_without_timezone(column: str):
+    """The code writes datetime.now(), so the column type must accept naive values."""
+    column_type = SQLModel.metadata.tables["group"].c[column].type
+    assert isinstance(column_type, DateTime)
+    assert not column_type.timezone
