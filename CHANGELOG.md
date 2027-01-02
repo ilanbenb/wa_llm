@@ -2,6 +2,21 @@
 
 <!-- version list -->
 
+## v1.4.11 (2027-01-02)
+
+### Bug Fixes
+
+- **deps**: Batch security updates and move pydantic-ai to 1.107.6
+  ([#196](https://github.com/ilanbenb/wa_llm/pull/196),
+  [`d1bafd5`](https://github.com/ilanbenb/wa_llm/commit/d1bafd52ef3b1788405aefe3f6c733aa14b1efb6))
+
+### Chores
+
+- **deps**: Update dependency notebook to v7.6.3 [security]
+  ([#164](https://github.com/ilanbenb/wa_llm/pull/164),
+  [`07e814f`](https://github.com/ilanbenb/wa_llm/commit/07e814f964db39ced20ba382241d7adff12ddc1c))
+
+
 ## v1.4.10 (2026-08-19)
 
 ### Bug Fixes
