@@ -10,7 +10,7 @@ on:
   workflow_call:
 
 permissions:
-  contents: write
+  contents: read
   issues: read
   checks: write
   pull-requests: write

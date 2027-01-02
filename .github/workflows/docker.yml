@@ -12,10 +12,6 @@ env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
-permissions:
-  contents: read
-  packages: read
-
 jobs:
   quality:
     uses: ./.github/workflows/code-quality.yml
@@ -23,6 +19,12 @@ jobs:
   
   test:
     uses: ./.github/workflows/test.yml
+    # Must cover everything test.yml asks for, or GitHub rejects this whole file.
+    permissions:
+      contents: read
+      issues: read
+      checks: write
+      pull-requests: write
     secrets: inherit
 
   build-and-push-image:
