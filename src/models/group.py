@@ -36,8 +36,10 @@ class BaseGroup(SQLModel):
         default=None, sa_column=Column(ARRAY(String))
     )
 
-    last_ingest: datetime = Field(default_factory=datetime.now)
-    last_summary_sync: datetime = Field(default_factory=datetime.now)
+    # Local time without a timezone. Newer sqlmodel versions would otherwise
+    # treat these columns as UTC and reject the values.
+    last_ingest: datetime = Field(default_factory=datetime.now, sa_type=DateTime)
+    last_summary_sync: datetime = Field(default_factory=datetime.now, sa_type=DateTime)
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc),
         sa_column=Column(DateTime(timezone=True), nullable=False),
